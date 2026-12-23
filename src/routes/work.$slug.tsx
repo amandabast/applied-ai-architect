@@ -113,7 +113,7 @@ function CaseStudy() {
             rel="noreferrer"
             className="link-ink mt-8 inline-block font-semibold"
           >
-            See it ↗
+            {project.linkLabel ?? "See it"} ↗
           </a>
         ) : null}
       </article>

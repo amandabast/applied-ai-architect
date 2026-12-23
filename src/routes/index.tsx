@@ -97,10 +97,11 @@ function Index() {
       <section className="border-y-[1.5px] border-ink bg-primary text-primary-foreground">
         <div className="mx-auto max-w-6xl px-5 py-12">
           <h2 className="eyebrow text-base">By the numbers</h2>
-          <dl className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mt-4 max-w-3xl font-display text-2xl leading-snug sm:text-3xl">{site.intro}</p>
+          <dl className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.map((h) => (
               <div key={h.figure}>
-                <dt className="font-display text-6xl font-bold">{h.figure}</dt>
+                <dt className="font-display text-5xl font-bold sm:text-6xl">{h.figure}</dt>
                 <dd className="mt-2 text-sm leading-relaxed opacity-90">{h.label}</dd>
               </div>
             ))}

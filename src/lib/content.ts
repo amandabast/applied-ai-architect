@@ -1,3 +1,5 @@
+import portrait from "@/assets/amanda-bast-portrait.jpg.asset.json";
+import resumePdf from "@/assets/amanda-bast-resume.pdf.asset.json";
 import backlog from "@/assets/backlog-orchestration.jpg.asset.json";
 import comingSoon from "@/assets/coming-soon.jpg.asset.json";
 import flask from "@/assets/lab-flask.jpg.asset.json";
@@ -11,12 +13,14 @@ export const site = {
   name: "Amanda Bast",
   role: "Applied AI Architect",
   tagline: "I build AI tools for real work and write about what I learn.",
-  location: "College Station, TX",
+  intro: "I help enterprise teams put AI to work in the workflows they rely on every day.",
+  location: "College Station, Texas",
+  resumePdf: resumePdf.url,
   github: "https://github.com/amandabast",
   linkedin: "https://www.linkedin.com/in/rankinab/",
 };
 
-export const images = { flask: flask.url, moth: moth.url };
+export const images = { flask: flask.url, moth: moth.url, portrait: portrait.url };
 
 export type Category = "ITSM" | "SDLC";
 
@@ -35,6 +39,7 @@ export type Project = {
   approach: string[];
   outcome: string;
   link?: string;
+  linkLabel?: string;
 };
 
 export const projects: Project[] = [
@@ -107,6 +112,8 @@ export const projects: Project[] = [
     ],
     outcome:
       "A pre-release read that surfaces blockers while there is still time to do something about them.",
+    link: "https://share-n8n.com/shared/Os5FDWVFXXJh",
+    linkLabel: "View the workflow in n8n",
   },
   {
     slug: "backlog-orchestration-and-prioritization",
@@ -191,13 +198,31 @@ export const essays = [
 ];
 
 export const summary =
-  "AI architect who guides enterprises from use case discovery to production adoption with measurable results. At Atlassian, I own the technical path to value for enterprise AI deployments. I bring 10+ years of customer-facing solution architecture, enterprise integration, and hands-on platform building.";
+  "At Atlassian, I lead enterprise AI adoption engagements from discovery and success criteria through launch and enablement. I bring more than a decade of experience in solution architecture, enterprise integration, and hands-on implementation.";
 
 export const highlights = [
+  { figure: "175%", label: "average increase in AI consumption across engagements in H1 2026" },
   { figure: "7x", label: "AI consumption growth in four months at a 150,000-seat Fortune 500 customer" },
-  { figure: "175%", label: "average increase in AI consumption across engagements, H1 2026" },
-  { figure: "36", label: "use cases in the standard library I designed, across 4 solution markets" },
-  { figure: "10+", label: "years of customer-facing solution architecture" },
+  { figure: "$6.9M", label: "bookings influenced through pre-sales architecture" },
+  { figure: "36", label: "use cases in the engagement model I redesigned, across 4 solution markets" },
+];
+
+export const pillars = [
+  {
+    kind: "Customer delivery",
+    title: "Scaling AI adoption",
+    text: "I work with customers through use case discovery, prioritization, architecture, designing and building a proof of concept, iteration, testing, and deployment. I guide customers to anchor on business value, and drive adoption through enablement and training. One Fortune 500 customer grew AI consumption sevenfold in four months.",
+  },
+  {
+    kind: "Agent design",
+    title: "Building for real workflows",
+    text: "My AI-powered workflow projects span SDLC, ITSM, strategy, and product development. Use cases include backlog cleanup, sprint risk analysis, release scope and dependency experts, work-to-goal strategic alignment, readiness checks, triage, and change-request review. I use guardrails and evaluation to check how agents behave in the workflows they support.",
+  },
+  {
+    kind: "Delivery design",
+    title: "Making engagements repeatable",
+    text: "I lead the design of an AI adoption engagement model, including intake, delivery packages, and enablement that helps teams scope and run customer work consistently.",
+  },
 ];
 
 export const experience = [
@@ -270,37 +295,57 @@ export const skills = [
   {
     group: "AI & Agents",
     items: [
-      "Enterprise AI adoption",
-      "AI agent design",
-      "Prompt engineering",
-      "MCP",
-      "AI governance & agent identity",
-      "Use case discovery",
+      "Enterprise AI adoption strategy",
+      "AI agent design & multi-agent workflows",
+      "Prompt engineering & structured outputs",
+      "Model Context Protocol (MCP)",
+      "Agent governance, identity & access",
+      "AI use case discovery & prioritization",
     ],
   },
   {
-    group: "Architecture & Integration",
-    items: ["Solution & enterprise architecture", "REST APIs", "SQL", "Identity & RBAC", "CMDB design", "n8n"],
+    group: "Platforms & Tools",
+    items: [
+      "Rovo",
+      "ChatGPT",
+      "Codex",
+      "Claude",
+      "Jira",
+      "Confluence",
+      "Atlassian Analytics",
+      "Jira Service Management",
+      "Cherwell",
+      "Ivanti",
+      "GitHub",
+      "Cursor",
+      "n8n",
+      "REST APIs",
+      "SQL",
+    ],
   },
   {
-    group: "Platforms",
-    items: ["Jira", "Confluence", "Jira Service Management", "Rovo", "Atlassian Analytics", "Cherwell", "Ivanti"],
-  },
-  {
-    group: "Customer & Delivery",
-    items: ["Executive workshops", "Proofs of concept", "Technical scoping & SOWs", "Adoption planning", "ITSM / ESM"],
+    group: "Domains",
+    items: [
+      "ITSM / ESM",
+      "Software development lifecycle",
+      "Business process automation",
+      "Asset & configuration management (CMDB)",
+      "Enterprise integration & identity",
+    ],
   },
 ];
 
 export const credentials = [
-  "AI Expert — Section School (2025)",
+  "Applied AI Foundations — OpenAI (Nov 2026)",
+  "AI Foundations — OpenAI (Nov 2026)",
   "AI Fluency: Framework & Foundations — Anthropic (2026)",
   "Rovo Fundamentals — Atlassian (2026)",
-  "B.S. Information Systems — Clarkson University (2011)",
+  "AI Expert — Section School (2025)",
+  "B.S. Information Systems — Clarkson University",
 ];
 
-export const principles = [
-  { title: "Real work first", text: "Start from the job someone is trying to finish, not from the model." },
-  { title: "Rules where possible", text: "If it can be known for certain, code it. Save judgment for what is left." },
-  { title: "Always show sources", text: "A suggestion without its evidence is just a guess with good grammar." },
+export const howIWork = [
+  "I'm a systems thinker. I like figuring out where a workflow gets stuck, what people need to move it forward, and how we'll know the change helped.",
+  "Technical consulting taught me to stay close to how things get implemented. Leading teams in the Guard taught me to make expectations clear and give people room to take ownership. I bring both to how I work with customers and develop the people around me.",
+  "Outside work, I paint special event banners and I'm learning how to play mahjong!",
 ];

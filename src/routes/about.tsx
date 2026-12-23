@@ -1,7 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { Engraving } from "@/components/site/Engraving";
 import { PageHero } from "@/components/site/PageHero";
-import { credentials, earlier, experience, highlights, principles, skills, summary } from "@/lib/content";
+import {
+  credentials,
+  earlier,
+  experience,
+  highlights,
+  howIWork,
+  images,
+  pillars,
+  site,
+  skills,
+  summary,
+} from "@/lib/content";
 
 const description =
   "Amanda Bast's résumé: applied AI architect guiding enterprises from use case discovery to production adoption.";
@@ -39,7 +51,40 @@ function AboutPage() {
       />
 
       <div className="mx-auto max-w-6xl px-5 py-12">
-        <p className="max-w-3xl font-display text-2xl leading-snug sm:text-3xl">{summary}</p>
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+          <div className="frame mx-auto w-full max-w-xs bg-card p-4">
+            <Engraving
+              src={images.portrait}
+              alt="Portrait of Amanda Bast"
+              paper="card"
+              priority
+              className="aspect-[5/6] w-full"
+            />
+          </div>
+          <div>
+            <p className="eyebrow text-primary">Applied AI architect · {site.location}</p>
+            <p className="mt-3 font-display text-3xl leading-tight font-bold sm:text-4xl">{site.intro}</p>
+            <p className="mt-4 text-lg leading-relaxed">{summary}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={site.resumePdf}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-ink px-5 py-3 text-sm font-semibold text-ink-foreground hover:bg-primary"
+              >
+                View résumé PDF ↗
+              </a>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="border-[1.5px] border-ink px-5 py-3 text-sm font-semibold hover:bg-ink hover:text-ink-foreground"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        </div>
 
         <dl className="mt-10 grid gap-px border-[1.5px] border-ink bg-ink sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((h) => (
@@ -49,6 +94,19 @@ function AboutPage() {
             </div>
           ))}
         </dl>
+
+        <section className="mt-14">
+          <Heading>What I do</Heading>
+          <div className="mt-6 grid gap-8 md:grid-cols-3">
+            {pillars.map((p) => (
+              <div key={p.title}>
+                <p className="eyebrow text-primary">{p.kind}</p>
+                <h3 className="mt-2 font-display text-2xl font-bold">{p.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <section>
@@ -82,14 +140,11 @@ function AboutPage() {
           <div className="space-y-12">
             <section>
               <Heading>How I work</Heading>
-              <ul className="mt-6 space-y-5">
-                {principles.map((p) => (
-                  <li key={p.title}>
-                    <h3 className="font-display text-xl font-bold">{p.title}</h3>
-                    <p className="mt-1 text-muted-foreground">{p.text}</p>
-                  </li>
+              <div className="mt-6 space-y-4 leading-relaxed">
+                {howIWork.map((para) => (
+                  <p key={para}>{para}</p>
                 ))}
-              </ul>
+              </div>
             </section>
 
             <section>
