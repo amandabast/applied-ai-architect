@@ -9,18 +9,36 @@ import releaseRisk from "@/assets/release-risk.jpg.asset.json";
 import sprintPerformance from "@/assets/sprint-performance.jpg.asset.json";
 import supportTriage from "@/assets/support-triage.jpg.asset.json";
 
+// GitHub Pages cannot serve Lovable's private asset routes.
+const localAssets = import.meta.glob<string>("../assets/*.{jpg,pdf}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+function assetUrl(asset: { url: string; original_filename: string }) {
+  if (import.meta.env.MODE !== "pages") return asset.url;
+  const url = localAssets[`../assets/${asset.original_filename}`];
+  if (!url) throw new Error(`Missing GitHub Pages asset: ${asset.original_filename}`);
+  return url;
+}
+
 export const site = {
   name: "Amanda Bast",
   role: "Applied AI Architect",
   tagline: "I build AI tools for real work and write about what I learn.",
   intro: "I help enterprise teams put AI to work in the workflows they rely on every day.",
   location: "College Station, Texas",
-  resumePdf: resumePdf.url,
+  resumePdf: assetUrl(resumePdf),
   github: "https://github.com/amandabast",
   linkedin: "https://www.linkedin.com/in/rankinab/",
 };
 
-export const images = { flask: flask.url, moth: moth.url, portrait: portrait.url };
+export const images = {
+  flask: assetUrl(flask),
+  moth: assetUrl(moth),
+  portrait: assetUrl(portrait),
+};
 
 export type Category = "ITSM" | "SDLC";
 
@@ -48,7 +66,7 @@ export const projects: Project[] = [
     category: "ITSM",
     title: "Intelligent Support Triage",
     summary: "Helps technicians find the next step using guides and past tickets.",
-    image: supportTriage.url,
+    image: assetUrl(supportTriage),
     imageAlt: "Engraving of a vintage computer, books, papers and a magnifying glass",
     role: "Architecture, retrieval design, evaluation",
     stack: ["Retrieval", "LLM reasoning", "Ticket history", "Human review"],
@@ -67,7 +85,7 @@ export const projects: Project[] = [
     category: "ITSM",
     title: "IT Ops Major Incident",
     summary: "Triages an outage from the alerts your monitoring tools are already sending.",
-    image: majorIncident.url,
+    image: assetUrl(majorIncident),
     imageAlt: "Engraving of a lighthouse in a storm with alarm bells and a telegraph",
     role: "Architecture, alert correlation design",
     stack: ["Dynatrace", "BigPanda", "Observability tools", "LLM reasoning"],
@@ -86,7 +104,7 @@ export const projects: Project[] = [
     comingSoon: true,
     title: "Another ITSM use case",
     summary: "In the works. Check back soon.",
-    image: comingSoon.url,
+    image: assetUrl(comingSoon),
     imageAlt: "Engraving of light shining through a keyhole beside an old key",
     role: "",
     stack: [],
@@ -99,7 +117,7 @@ export const projects: Project[] = [
     category: "SDLC",
     title: "Release Risk & Dependencies",
     summary: "Flags scope changes and blockers before release.",
-    image: releaseRisk.url,
+    image: assetUrl(releaseRisk),
     imageAlt: "Engraving of a pin board with notes connected by string",
     role: "Architecture, rules and judgment design",
     stack: ["Structured rules", "LLM judgment", "Work tracking data", "Reporting"],
@@ -119,8 +137,9 @@ export const projects: Project[] = [
     slug: "backlog-orchestration-and-prioritization",
     category: "SDLC",
     title: "Backlog Orchestration & Prioritization",
-    summary: "Finds dead, duplicate and under-described work, and surfaces what is ready for a sprint.",
-    image: backlog.url,
+    summary:
+      "Finds dead, duplicate and under-described work, and surfaces what is ready for a sprint.",
+    image: assetUrl(backlog),
     imageAlt: "Engraving of a card catalogue with index cards being sorted and weighed",
     role: "Architecture, criteria design",
     stack: ["Backlog data", "Readiness criteria", "LLM judgment"],
@@ -131,14 +150,15 @@ export const projects: Project[] = [
       "Flags the items missing details so they can be developed further, rather than quietly dropped.",
       "Surfaces the work that is ready for a sprint, judged against the team's own criteria.",
     ],
-    outcome: "A cleaner backlog, and a short list of work that is genuinely ready to pull into a sprint.",
+    outcome:
+      "A cleaner backlog, and a short list of work that is genuinely ready to pull into a sprint.",
   },
   {
     slug: "sprint-performance-analyzer",
     category: "SDLC",
     title: "Sprint Performance Analyzer",
     summary: "Compares the current sprint with how the team has actually performed.",
-    image: sprintPerformance.url,
+    image: assetUrl(sprintPerformance),
     imageAlt: "Engraving of a stopwatch, hourglass and bar chart with running hares",
     role: "Architecture, metrics design",
     stack: ["Sprint data", "Historical team data", "Reporting"],
@@ -202,9 +222,15 @@ export const summary =
 
 export const highlights = [
   { figure: "175%", label: "average increase in AI consumption across engagements in H1 2026" },
-  { figure: "7x", label: "AI consumption growth in four months at a 150,000-seat Fortune 500 customer" },
+  {
+    figure: "7x",
+    label: "AI consumption growth in four months at a 150,000-seat Fortune 500 customer",
+  },
   { figure: "$6.9M", label: "bookings influenced through pre-sales architecture" },
-  { figure: "36", label: "use cases in the engagement model I redesigned, across 4 solution markets" },
+  {
+    figure: "36",
+    label: "use cases in the engagement model I redesigned, across 4 solution markets",
+  },
 ];
 
 export const pillars = [

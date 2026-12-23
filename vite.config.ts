@@ -8,11 +8,27 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import type { ConfigEnv } from "vite";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
-});
+export default (env: ConfigEnv) => {
+  const pages = env.mode === "pages";
+  const base = (process.env["PAGES_BASE_PATH"] || "").replace(/\/$/, "") + "/";
+
+  return defineConfig({
+    ...(pages && {
+      nitro: false,
+      vite: { base },
+    }),
+    tanstackStart: {
+      server: { entry: "server" },
+      ...(pages && {
+        // Follow links from the homepage, including each published case study.
+        prerender: {
+          enabled: true,
+          autoStaticPathsDiscovery: false,
+          filter: ({ path }: { path: string }) => !path.endsWith(".pdf"),
+        },
+      }),
+    },
+  })(env);
+};

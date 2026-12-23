@@ -63,7 +63,9 @@ function AboutPage() {
           </div>
           <div>
             <p className="eyebrow text-primary">Applied AI architect · {site.location}</p>
-            <p className="mt-3 font-display text-3xl leading-tight font-bold sm:text-4xl">{site.intro}</p>
+            <p className="mt-3 font-display text-3xl leading-tight font-bold sm:text-4xl">
+              {site.intro}
+            </p>
             <p className="mt-4 text-lg leading-relaxed">{summary}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -114,7 +116,10 @@ function AboutPage() {
             <ol className="mt-6 space-y-10 border-l-[1.5px] border-ink pl-6">
               {experience.map((job) => (
                 <li key={job.role + job.company} className="relative">
-                  <span className="absolute top-2 -left-[31px] size-3 rotate-45 bg-primary" aria-hidden="true" />
+                  <span
+                    className="absolute top-2 -left-[31px] size-3 rotate-45 bg-primary"
+                    aria-hidden="true"
+                  />
                   <p className="eyebrow text-primary">{job.period}</p>
                   <h3 className="mt-1 font-display text-2xl font-bold">{job.role}</h3>
                   <p className="font-display text-lg italic">{job.company}</p>
@@ -126,7 +131,10 @@ function AboutPage() {
                 </li>
               ))}
               <li className="relative">
-                <span className="absolute top-2 -left-[31px] size-3 rotate-45 bg-ink" aria-hidden="true" />
+                <span
+                  className="absolute top-2 -left-[31px] size-3 rotate-45 bg-ink"
+                  aria-hidden="true"
+                />
                 <p className="eyebrow text-primary">Earlier</p>
                 <ul className="mt-2 space-y-1">
                   {earlier.map((e) => (
@@ -155,7 +163,10 @@ function AboutPage() {
                     <h3 className="font-display text-xl font-bold">{s.group}</h3>
                     <ul className="mt-2 flex flex-wrap gap-2">
                       {s.items.map((item) => (
-                        <li key={item} className="border-[1.5px] border-ink bg-card px-2 py-1 text-sm">
+                        <li
+                          key={item}
+                          className="border-[1.5px] border-ink bg-card px-2 py-1 text-sm"
+                        >
                           {item}
                         </li>
                       ))}

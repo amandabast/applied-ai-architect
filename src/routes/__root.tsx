@@ -64,7 +64,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Try again
           </button>
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
@@ -84,10 +84,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Amanda Bast — Applied AI Architect" },
-      { name: "description", content: "Amanda Bast builds AI tools for real work and writes about what she learns." },
+      {
+        name: "description",
+        content: "Amanda Bast builds AI tools for real work and writes about what she learns.",
+      },
       { name: "author", content: "Amanda Bast" },
       { property: "og:title", content: "Amanda Bast — Applied AI Architect" },
-      { property: "og:description", content: "Amanda Bast builds AI tools for real work and writes about what she learns." },
+      {
+        property: "og:description",
+        content: "Amanda Bast builds AI tools for real work and writes about what she learns.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -96,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
