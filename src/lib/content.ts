@@ -1,6 +1,10 @@
+import backlog from "@/assets/backlog-orchestration.jpg.asset.json";
+import comingSoon from "@/assets/coming-soon.jpg.asset.json";
 import flask from "@/assets/lab-flask.jpg.asset.json";
+import majorIncident from "@/assets/major-incident.jpg.asset.json";
 import moth from "@/assets/moth.jpg.asset.json";
 import releaseRisk from "@/assets/release-risk.jpg.asset.json";
+import sprintPerformance from "@/assets/sprint-performance.jpg.asset.json";
 import supportTriage from "@/assets/support-triage.jpg.asset.json";
 
 export const site = {
@@ -14,8 +18,13 @@ export const site = {
 
 export const images = { flask: flask.url, moth: moth.url };
 
+export type Category = "ITSM" | "SDLC";
+
 export type Project = {
   slug: string;
+  category: Category;
+  /** True for a spot held for a use case that is not written up yet. */
+  comingSoon?: boolean;
   title: string;
   summary: string;
   image: string;
@@ -31,6 +40,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "intelligent-support-triage",
+    category: "ITSM",
     title: "Intelligent Support Triage",
     summary: "Helps technicians find the next step using guides and past tickets.",
     image: supportTriage.url,
@@ -48,7 +58,40 @@ export const projects: Project[] = [
       "A triage assistant technicians trust because they can see where every suggestion came from.",
   },
   {
+    slug: "it-ops-major-incident",
+    category: "ITSM",
+    title: "IT Ops Major Incident",
+    summary: "Triages an outage from the alerts your monitoring tools are already sending.",
+    image: majorIncident.url,
+    imageAlt: "Engraving of a lighthouse in a storm with alarm bells and a telegraph",
+    role: "Architecture, alert correlation design",
+    stack: ["Dynatrace", "BigPanda", "Observability tools", "LLM reasoning"],
+    problem:
+      "In a major incident the alerts arrive faster than anyone can read them, from several third-party systems at once. The first minutes go to working out what is actually broken.",
+    approach: [
+      "Takes in alerts from third-party systems such as Dynatrace, BigPanda and other observability tools.",
+      "Groups related alerts into one picture of the outage instead of a wall of noise.",
+      "Hands the incident team a triaged starting point: what is affected and where to look first.",
+    ],
+    outcome: "The incident team starts from a triaged outage, not a flood of raw alerts.",
+  },
+  {
+    slug: "itsm-coming-soon",
+    category: "ITSM",
+    comingSoon: true,
+    title: "Another ITSM use case",
+    summary: "In the works. Check back soon.",
+    image: comingSoon.url,
+    imageAlt: "Engraving of light shining through a keyhole beside an old key",
+    role: "",
+    stack: [],
+    problem: "",
+    approach: [],
+    outcome: "",
+  },
+  {
     slug: "release-risk-and-dependencies",
+    category: "SDLC",
     title: "Release Risk & Dependencies",
     summary: "Flags scope changes and blockers before release.",
     image: releaseRisk.url,
@@ -65,7 +108,46 @@ export const projects: Project[] = [
     outcome:
       "A pre-release read that surfaces blockers while there is still time to do something about them.",
   },
+  {
+    slug: "backlog-orchestration-and-prioritization",
+    category: "SDLC",
+    title: "Backlog Orchestration & Prioritization",
+    summary: "Finds dead, duplicate and under-described work, and surfaces what is ready for a sprint.",
+    image: backlog.url,
+    imageAlt: "Engraving of a card catalogue with index cards being sorted and weighed",
+    role: "Architecture, criteria design",
+    stack: ["Backlog data", "Readiness criteria", "LLM judgment"],
+    problem:
+      "Backlogs fill up with work nobody will ever do, the same request written three ways, and items too thin to act on. Finding what is truly ready takes hours nobody has.",
+    approach: [
+      "Reviews the backlog for dead work, duplicate work and work missing details.",
+      "Flags the items missing details so they can be developed further, rather than quietly dropped.",
+      "Surfaces the work that is ready for a sprint, judged against the team's own criteria.",
+    ],
+    outcome: "A cleaner backlog, and a short list of work that is genuinely ready to pull into a sprint.",
+  },
+  {
+    slug: "sprint-performance-analyzer",
+    category: "SDLC",
+    title: "Sprint Performance Analyzer",
+    summary: "Compares the current sprint with how the team has actually performed.",
+    image: sprintPerformance.url,
+    imageAlt: "Engraving of a stopwatch, hourglass and bar chart with running hares",
+    role: "Architecture, metrics design",
+    stack: ["Sprint data", "Historical team data", "Reporting"],
+    problem:
+      "Mid-sprint, it is hard to tell whether the team is on track or just hopeful. The answer is in the team's own history, but nobody has it to hand.",
+    approach: [
+      "Surfaces the current sprint's data as it stands today.",
+      "Compares it with the team's history: points delivered over the last two to three sprints.",
+      "Shows the gap plainly, so the conversation is about the work and not about the numbers.",
+    ],
+    outcome: "A sprint check-in grounded in what the team has really delivered before.",
+  },
 ];
+
+/** Projects that have a case study page. */
+export const caseStudies = projects.filter((p) => !p.comingSoon);
 
 export const experiments = [
   {

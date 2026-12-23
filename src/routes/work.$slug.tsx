@@ -2,11 +2,11 @@ import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tans
 
 import { Engraving } from "@/components/site/Engraving";
 import { Checker } from "@/components/site/Ornaments";
-import { projects } from "@/lib/content";
+import { caseStudies } from "@/lib/content";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
-    const project = projects.find((p) => p.slug === params.slug);
+    const project = caseStudies.find((p) => p.slug === params.slug);
     if (!project) throw notFound();
     return { title: project.title, summary: project.summary, slug: project.slug };
   },
@@ -55,7 +55,7 @@ function Failed({ error }: ErrorComponentProps) {
 
 function CaseStudy() {
   const { slug } = Route.useLoaderData();
-  const project = projects.find((p) => p.slug === slug);
+  const project = caseStudies.find((p) => p.slug === slug);
   if (!project) return <Missing />;
 
   return (

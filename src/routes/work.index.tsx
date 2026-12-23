@@ -20,17 +20,32 @@ export const Route = createFileRoute("/work/")({
   component: WorkPage,
 });
 
+const categoryNames = {
+  ITSM: "IT service management",
+  SDLC: "Software delivery",
+} as const;
+
 function WorkPage() {
   return (
     <>
       <PageHero eyebrow="Selected work" title="Work" intro="Things I've built, and what building them taught me." />
       <div className="mx-auto max-w-6xl px-5 py-12">
-        <div className="grid gap-10 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} priority={i === 0} />
-          ))}
-        </div>
-        <p className="mt-12 border-t-[1.5px] border-ink pt-6 text-muted-foreground">
+        {(["ITSM", "SDLC"] as const).map((category) => (
+          <section key={category} className="mb-14">
+            <div className="flex items-center gap-4">
+              <h2 className="eyebrow text-base">{categoryNames[category]}</h2>
+              <span className="h-[1.5px] flex-1 bg-ink" />
+            </div>
+            <div className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {projects
+                .filter((p) => p.category === category)
+                .map((p) => (
+                  <ProjectCard key={p.slug} project={p} priority={category === "ITSM"} />
+                ))}
+            </div>
+          </section>
+        ))}
+        <p className="border-t-[1.5px] border-ink pt-6 text-muted-foreground">
           More of what I build lives on{" "}
           <a href={site.github} target="_blank" rel="noreferrer" className="link-ink font-semibold text-foreground">
             GitHub ↗
