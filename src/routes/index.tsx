@@ -21,6 +21,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// The home page features at most this many projects; the rest live on /work.
+const FEATURED_COUNT = 6;
+
 function Index() {
   return (
     <>
@@ -43,12 +46,21 @@ function Index() {
               Selected work
             </h2>
             <span className="h-[1.5px] flex-1 bg-ink" />
+            <Link to="/work" className="link-ink text-sm font-semibold">
+              Full library ↗
+            </Link>
           </div>
-          <div className="mt-6 space-y-10">
-            {projects.map((p, i) => (
-              <ProjectCard key={p.slug} project={p} priority={i === 0} />
+          <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3">
+            {projects.slice(0, FEATURED_COUNT).map((p, i) => (
+              <ProjectCard key={p.slug} project={p} priority={i < 3} compact />
             ))}
           </div>
+          <Link
+            to="/work"
+            className="mt-8 block border-[1.5px] border-ink px-6 py-3 text-center text-sm font-semibold hover:bg-ink hover:text-ink-foreground"
+          >
+            Browse the full library of AI work ↗
+          </Link>
         </section>
 
         <aside className="frame self-start bg-card p-8 text-center">
