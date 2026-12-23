@@ -32,6 +32,12 @@
  */
 
 @theme inline {
+  --font-blackletter: "UnifrakturCook", "Old English Text MT", serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,39 +81,42 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.125rem;
+  --background: oklch(0.94 0.018 40);
+  --foreground: oklch(0.19 0.012 20);
+  --card: oklch(0.895 0.038 18);
+  --card-foreground: oklch(0.19 0.012 20);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --primary: oklch(0.31 0.1 15);
+  --primary-foreground: oklch(0.955 0.018 40);
+  --secondary: oklch(0.875 0.045 16);
+  --secondary-foreground: oklch(0.19 0.012 20);
+  --muted: oklch(0.905 0.028 25);
+  --muted-foreground: oklch(0.38 0.035 18);
+  --accent: oklch(0.855 0.055 15);
+  --accent-foreground: oklch(0.19 0.012 20);
+  --destructive: oklch(0.5 0.2 27);
+  --destructive-foreground: oklch(0.97 0.01 40);
+  --border: oklch(0.19 0.012 20);
+  --input: oklch(0.19 0.012 20);
+  --ring: oklch(0.31 0.1 15);
+  --paper: oklch(0.875 0.045 16);
+  --ink: oklch(0.17 0.01 20);
+  --ink-foreground: oklch(0.955 0.018 40);
+  --chart-1: oklch(0.31 0.1 15);
+  --chart-2: oklch(0.5 0.12 15);
+  --chart-3: oklch(0.65 0.1 18);
+  --chart-4: oklch(0.78 0.07 18);
+  --chart-5: oklch(0.19 0.012 20);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 .dark {
@@ -154,5 +163,55 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  /* Paper grain over the whole page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Two-row checkerboard band, as in a printed almanac border */
+@utility checker {
+  height: 28px;
+  background: conic-gradient(
+      var(--ink) 25%,
+      var(--background) 0 50%,
+      var(--ink) 0 75%,
+      var(--background) 0
+    )
+    0 0 / 28px 28px;
+}
+
+/* Small tracked capitals used for labels and navigation */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Double-rule frame around feature cards */
+@utility frame {
+  border: 1.5px solid var(--ink);
+  outline: 1.5px solid var(--ink);
+  outline-offset: -7px;
+}
+
+@utility link-ink {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  &:hover {
+    color: var(--primary);
   }
 }
