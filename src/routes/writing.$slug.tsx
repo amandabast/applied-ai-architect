@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { Checker } from "@/components/site/Ornaments";
@@ -14,11 +15,7 @@ export const Route = createFileRoute("/writing/$slug")({
     const description = loaderData?.subtitle ?? loaderData?.note ?? "Essays by Amanda Bast.";
     return {
       meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
+        ...pageMeta(title, description, "article"),
         ...(loaderData ? [] : [{ name: "robots", content: "noindex" }]),
       ],
     };

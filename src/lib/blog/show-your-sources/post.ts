@@ -1,4 +1,4 @@
-import type { Essay } from "./index";
+import type { Essay } from "../index";
 
 const post: Essay = {
   slug: "show-your-sources",

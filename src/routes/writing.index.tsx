@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Engraving } from "@/components/site/Engraving";
@@ -7,16 +8,7 @@ import { essays, images } from "@/lib/content";
 const description = "Essays by Amanda Bast on where rules end and AI judgment begins.";
 
 export const Route = createFileRoute("/writing/")({
-  head: () => ({
-    meta: [
-      { title: "Writing — Amanda Bast" },
-      { name: "description", content: description },
-      { property: "og:title", content: "Writing — Amanda Bast" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: pageMeta("Writing — Amanda Bast", description) }),
   component: WritingPage,
 });
 

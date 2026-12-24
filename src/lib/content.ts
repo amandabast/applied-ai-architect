@@ -34,13 +34,21 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/rankinab/",
 };
 
+export const navigation = [
+  { to: "/work", label: "Work" },
+  { to: "/lab", label: "AI Lab" },
+  { to: "/writing", label: "Writing" },
+  { to: "/about", label: "About" },
+  { to: "/connect", label: "Connect ↗" },
+] as const;
+
 export const images = {
   flask: assetUrl(flask),
   moth: assetUrl(moth),
   portrait: assetUrl(portrait),
 };
 
-export type Category = "ITSM" | "SDLC";
+type Category = "ITSM" | "SDLC";
 
 export type Project = {
   slug: string;
@@ -199,7 +207,7 @@ export const experiments = [
   },
 ];
 
-export { essays, publishedEssays, type Essay, type EssayBlock } from "./blog";
+export { essays, publishedEssays, type EssayBlock } from "./blog";
 
 export const summary =
   "At Atlassian, I lead enterprise AI adoption engagements from discovery and success criteria through launch and enablement. I bring more than a decade of experience in solution architecture, enterprise integration, and hands-on implementation.";

@@ -19,9 +19,14 @@ export function ProjectCard({ project, priority = false, compact = false }: Prop
         src={project.image}
         alt={project.imageAlt}
         priority={priority}
-        className={cn("w-full border-[1.5px] border-ink", compact ? "aspect-[3/2]" : "aspect-[16/9]")}
+        className={cn(
+          "w-full border-[1.5px] border-ink",
+          compact ? "aspect-[3/2]" : "aspect-[16/9]",
+        )}
       />
-      <p className={cn("eyebrow text-primary", compact ? "mt-3 text-[0.65rem]" : "mt-4")}>{project.category}</p>
+      <p className={cn("eyebrow text-primary", compact ? "mt-3 text-[0.65rem]" : "mt-4")}>
+        {project.category}
+      </p>
       <h3
         className={cn(
           "mt-1 font-display font-bold group-hover:text-primary",

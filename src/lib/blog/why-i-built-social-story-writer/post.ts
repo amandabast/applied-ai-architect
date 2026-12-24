@@ -1,4 +1,6 @@
-import type { Essay } from "./index";
+import jacketStory from "./my-jacket-story.pdf?url";
+import planeRide from "./my-first-plane-ride.pdf?url";
+import type { Essay } from "../index";
 
 const post: Essay = {
   slug: "why-i-built-social-story-writer",
@@ -119,6 +121,20 @@ const post: Essay = {
     {
       kind: "paragraph",
       text: "I can then review the wording, ask for changes and, once I’m happy with the story, use ChatGPT to turn it into an illustrated booklet.",
+    },
+    {
+      kind: "paragraph",
+      text: "Here are the two stories I wrote with my Social Story Writer workspace agent in ChatGPT.",
+    },
+    {
+      kind: "link",
+      text: "My Jacket Story (PDF, 8 pages)",
+      href: jacketStory,
+    },
+    {
+      kind: "link",
+      text: "My First Plane Ride (PDF, 14 pages)",
+      href: planeRide,
     },
     {
       kind: "heading",

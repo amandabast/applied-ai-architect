@@ -1,6 +1,14 @@
 import { Checker, Star } from "./Ornaments";
 
-export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: string; intro: string }) {
+export function PageHero({
+  eyebrow,
+  title,
+  intro,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+}) {
   return (
     <>
       <section className="bg-paper px-5 pt-10 pb-12 text-center">

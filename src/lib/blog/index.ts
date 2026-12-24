@@ -1,7 +1,7 @@
-import socialStoryWriter from "./why-i-built-social-story-writer";
-import rulesAndAiJudgment from "./where-rules-end-and-ai-judgment-begins";
-import evaluation from "./evaluation-is-the-product";
-import showYourSources from "./show-your-sources";
+import socialStoryWriter from "./why-i-built-social-story-writer/post";
+import rulesAndAiJudgment from "./where-rules-end-and-ai-judgment-begins/post";
+import evaluation from "./evaluation-is-the-product/post";
+import showYourSources from "./show-your-sources/post";
 
 export type EssayBlock =
   | { kind: "link"; text: string; href: string }
@@ -21,11 +21,6 @@ export type Essay = {
 };
 
 // The homepage features the first published post. Add new posts at the top.
-export const essays: Essay[] = [
-  socialStoryWriter,
-  rulesAndAiJudgment,
-  evaluation,
-  showYourSources,
-];
+export const essays: Essay[] = [socialStoryWriter, rulesAndAiJudgment, evaluation, showYourSources];
 
 export const publishedEssays = essays.filter((essay) => essay.status === "Published" && essay.body);

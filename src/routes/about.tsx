@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Engraving } from "@/components/site/Engraving";
@@ -19,16 +20,7 @@ const description =
   "Amanda Bast's résumé: applied AI architect guiding enterprises from use case discovery to production adoption.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Amanda Bast" },
-      { name: "description", content: description },
-      { property: "og:title", content: "About — Amanda Bast" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: pageMeta("About — Amanda Bast", description, "profile") }),
   component: AboutPage,
 });
 

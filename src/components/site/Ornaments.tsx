@@ -21,6 +21,6 @@ export function Moon({ className }: { className?: string }) {
   );
 }
 
-export function Checker({ className }: { className?: string }) {
-  return <div className={cn("checker w-full", className)} aria-hidden="true" />;
+export function Checker() {
+  return <div className="checker w-full" aria-hidden="true" />;
 }

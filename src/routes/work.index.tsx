@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHero } from "@/components/site/PageHero";
@@ -7,16 +8,7 @@ import { projects, site } from "@/lib/content";
 const description = "Case studies of AI tools Amanda Bast has designed for real work.";
 
 export const Route = createFileRoute("/work/")({
-  head: () => ({
-    meta: [
-      { title: "Work — Amanda Bast" },
-      { name: "description", content: description },
-      { property: "og:title", content: "Work — Amanda Bast" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: pageMeta("Work — Amanda Bast", description) }),
   component: WorkPage,
 });
 
@@ -28,7 +20,11 @@ const categoryNames = {
 function WorkPage() {
   return (
     <>
-      <PageHero eyebrow="Selected work" title="Work" intro="Things I've built, and what building them taught me." />
+      <PageHero
+        eyebrow="Selected work"
+        title="Work"
+        intro="Things I've built, and what building them taught me."
+      />
       <div className="mx-auto max-w-6xl px-5 py-12">
         {(["ITSM", "SDLC"] as const).map((category) => (
           <section key={category} className="mb-14">
@@ -47,7 +43,12 @@ function WorkPage() {
         ))}
         <p className="border-t-[1.5px] border-ink pt-6 text-muted-foreground">
           More of what I build lives on{" "}
-          <a href={site.github} target="_blank" rel="noreferrer" className="link-ink font-semibold text-foreground">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noreferrer"
+            className="link-ink font-semibold text-foreground"
+          >
             GitHub ↗
           </a>
         </p>

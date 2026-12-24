@@ -1,4 +1,11 @@
-export function renderErrorPage(): string {
+export function errorResponse() {
+  return new Response(renderErrorPage(), {
+    status: 500,
+    headers: { "content-type": "text/html; charset=utf-8" },
+  });
+}
+
+function renderErrorPage(): string {
   return `<!doctype html>
 <html lang="en">
   <head>

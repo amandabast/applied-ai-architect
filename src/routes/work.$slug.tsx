@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 
 import { Engraving } from "@/components/site/Engraving";
@@ -15,12 +16,7 @@ export const Route = createFileRoute("/work/$slug")({
     const description = loaderData?.summary ?? "A case study by Amanda Bast.";
     return {
       meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
+        ...pageMeta(title, description, "article"),
         ...(loaderData ? [] : [{ name: "robots", content: "noindex" }]),
       ],
     };

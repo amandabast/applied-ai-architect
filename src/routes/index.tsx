@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Engraving } from "@/components/site/Engraving";
@@ -8,16 +9,7 @@ import { highlights, images, projects, publishedEssays, site } from "@/lib/conte
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Amanda Bast — Applied AI Architect" },
-      { name: "description", content: site.tagline },
-      { property: "og:title", content: "Amanda Bast — Applied AI Architect" },
-      { property: "og:description", content: site.tagline },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: pageMeta("Amanda Bast — Applied AI Architect", site.tagline) }),
   component: Index,
 });
 

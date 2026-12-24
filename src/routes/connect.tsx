@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHero } from "@/components/site/PageHero";
@@ -6,16 +7,7 @@ import { site } from "@/lib/content";
 const description = "Find Amanda Bast on LinkedIn and GitHub.";
 
 export const Route = createFileRoute("/connect")({
-  head: () => ({
-    meta: [
-      { title: "Connect — Amanda Bast" },
-      { name: "description", content: description },
-      { property: "og:title", content: "Connect — Amanda Bast" },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: pageMeta("Connect — Amanda Bast", description) }),
   component: ConnectPage,
 });
 
@@ -41,7 +33,9 @@ function ConnectPage() {
             rel="noreferrer"
             className="frame group block bg-card p-8 text-center transition-colors hover:bg-accent"
           >
-            <span className="font-display text-3xl font-bold group-hover:text-primary">{c.label} ↗</span>
+            <span className="font-display text-3xl font-bold group-hover:text-primary">
+              {c.label} ↗
+            </span>
             <span className="mt-2 block text-muted-foreground">{c.note}</span>
           </a>
         ))}
