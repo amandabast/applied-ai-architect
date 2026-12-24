@@ -8,11 +8,12 @@ import { Engraving } from "./Engraving";
 type Props = {
   project: Project;
   priority?: boolean;
+  linked?: boolean;
   /** Smaller card for grids that show many projects at once. */
   compact?: boolean;
 };
 
-export function ProjectCard({ project, priority = false, compact = false }: Props) {
+export function ProjectCard({ project, priority = false, compact = false, linked = true }: Props) {
   const body = (
     <>
       <Engraving
@@ -39,6 +40,8 @@ export function ProjectCard({ project, priority = false, compact = false }: Prop
     </>
   );
   const linkLabel = cn("mt-2 inline-block font-semibold", compact ? "text-xs" : "text-sm");
+
+  if (!linked && !project.comingSoon) return <article>{body}</article>;
 
   if (project.comingSoon) {
     return (
