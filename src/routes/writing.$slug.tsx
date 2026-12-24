@@ -68,6 +68,14 @@ function EssayPage() {
 
 function ArticleBlock({ block }: { block: EssayBlock }) {
   switch (block.kind) {
+    case "link":
+      return (
+        <p>
+          <a href={block.href} className="link-ink font-semibold">
+            {block.text}
+          </a>
+        </p>
+      );
     case "heading":
       return <h2 className="mt-12 font-display text-3xl font-bold leading-snug">{block.text}</h2>;
     case "paragraph":
