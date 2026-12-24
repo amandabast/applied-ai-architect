@@ -1,18 +1,103 @@
 import jacketStory from "./my-jacket-story.pdf?url";
 import planeRide from "./my-first-plane-ride.pdf?url";
+import kindergarten from "./my-new-kindergarten-school.pdf?url";
 import type { Essay } from "../index";
 
 const post: Essay = {
   slug: "why-i-built-social-story-writer",
   title: "Why I Built Social Story Writer",
   status: "Published",
-  note: "How a story about wearing a jacket shaped the way I built a ChatGPT plugin for families · 4 min read",
-  subtitle:
-    "What writing social stories for my son taught me about the questions I want AI to ask.",
+  note: "How my son’s first flight to LEGOLAND inspired a ChatGPT workspace agent we’ve used for everything from jackets to kindergarten · 4 min read",
+  subtitle: "What a trip to LEGOLAND taught me about writing social stories for my son.",
   body: [
     {
       kind: "paragraph",
-      text: "One of the things I’ve used AI to help me explain to my son is why we wear a jacket.",
+      text: "Last spring, we were going to LEGOLAND! And to get there, our guy was going to ride on an airplane for the first time.",
+    },
+    {
+      kind: "paragraph",
+      text: "How do you explain airport security to a child who’s never been through it?",
+    },
+    {
+      kind: "paragraph",
+      text: "I could tell my son we’d put our things in a bin. But if I were watching my bag disappear into a machine, I’d be pretty interested in what happened to my bag.",
+    },
+    {
+      kind: "paragraph",
+      text: "In the book I made for him, “Going through security” gets a page. So does “Getting our things back.”",
+    },
+    {
+      kind: "paragraph",
+      text: "*“After the check, we will collect our things. My grown-up can help me find my bag.”*",
+    },
+    {
+      kind: "paragraph",
+      text: "That trip is why I built *Social Story Writer*, a workspace agent in ChatGPT. I wanted to write a book we could read together before we ever set foot in the airport.",
+    },
+    {
+      kind: "link",
+      text: "My First Plane Ride (PDF, 14 pages)",
+      href: planeRide,
+    },
+    {
+      kind: "heading",
+      text: "Writing the trip from his perspective",
+    },
+    {
+      kind: "paragraph",
+      text: "A social story is a short narrative that walks a child through a situation, what they might experience and what they can do along the way.",
+    },
+    {
+      kind: "paragraph",
+      text: "For a first flight, it’s pretty easy to come up with a list of things to cover. Checking bags. Waiting at the gate. Buckling a seat belt. Taking off.",
+    },
+    {
+      kind: "paragraph",
+      text: "Where I spent more time was figuring out what I could say about how all of that would feel to him.",
+    },
+    {
+      kind: "paragraph",
+      text: "I knew the engines might sound loud. I had no idea whether he’d find that exciting, worrying or just plain loud. So here’s what the page about taking off says.",
+    },
+    {
+      kind: "paragraph",
+      text: "*“The plane will move along the ground, then go up into the sky. The engines may sound loud, and I may feel the plane move.”*",
+    },
+    {
+      kind: "paragraph",
+      text: "A couple of pages later, there’s a whole page about getting help.",
+    },
+    {
+      kind: "paragraph",
+      text: "*“I might feel excited, worried, tired, or something else. I can tell or show my grown-up how I feel and ask for help.”*",
+    },
+    {
+      kind: "paragraph",
+      text: "I’m the grown-up in that story. I have a job to do, too.",
+    },
+    {
+      kind: "heading",
+      text: "Couldn’t I just ask ChatGPT to write a social story?",
+    },
+    {
+      kind: "paragraph",
+      text: "Absolutely. But I knew I’d want to keep some of those instructions for the next book, whatever it turned out to be about.",
+    },
+    {
+      kind: "paragraph",
+      text: "Use short, literal sentences. Describe what a child might see, hear or feel. Leave room for them to decide how they feel about it. And if the story offers help, make sure it’s help a grown-up can actually provide.",
+    },
+    {
+      kind: "paragraph",
+      text: "I keep those instructions in a Markdown file and use them to configure the workspace agent. I review the wording with ChatGPT, ask for changes and, once I’m happy with the story, have it turn the pages into an illustrated booklet.",
+    },
+    {
+      kind: "heading",
+      text: "From an airplane to a jacket",
+    },
+    {
+      kind: "paragraph",
+      text: "Since our trip to LEGOLAND, I’ve used the same agent to write a story for our guy about why we wear a jacket.",
     },
     {
       kind: "paragraph",
@@ -24,107 +109,7 @@ const post: Essay = {
     },
     {
       kind: "paragraph",
-      text: "That’s where this project started for me. I wanted to write a story I could read with my son that explained why we wear a jacket and gave him the words to tell me if something about wearing it bothered him.",
-    },
-    {
-      kind: "heading",
-      text: "Writing a story from my son’s perspective",
-    },
-    {
-      kind: "paragraph",
-      text: "For those unfamiliar, a social story is a short narrative that walks a child through a situation, what they might experience and what they can do along the way.",
-    },
-    {
-      kind: "paragraph",
-      text: "One of the other stories I worked on was about taking a first airplane ride. I think most of us could come up with a pretty lengthy list of things we’d want to prepare a child for before flying for the first time. There’s the security line, the noise of the airplane taking off, the way your ears might feel and all of the waiting in between.",
-    },
-    {
-      kind: "paragraph",
-      text: "What I found interesting was how much thought I put into a story about a jacket.",
-    },
-    {
-      kind: "paragraph",
-      text: "Consider how differently you could write the same page.",
-    },
-    {
-      kind: "paragraph",
-      text: "*“When it’s cold outside, I’ll listen to my mom and keep my jacket on.”*",
-    },
-    {
-      kind: "paragraph",
-      text: "Here’s how I’d approach it.",
-    },
-    {
-      kind: "paragraph",
-      text: "*“My jacket helps keep me warm outside. Sometimes the sleeves feel too tight. I can tell Mom, ‘It’s too tight.’ Mom can help me fix my sleeves.”*",
-    },
-    {
-      kind: "paragraph",
-      text: "In the first version, I’ve described what I’d like my son to do. In the second, I’ve given him a way to tell me what’s happening and explained what he can expect me to do about it.",
-    },
-    {
-      kind: "paragraph",
-      text: "That last part was particularly important to me. I have a role in this story, too.",
-    },
-    {
-      kind: "heading",
-      text: "Couldn’t I just ask ChatGPT to write a social story?",
-    },
-    {
-      kind: "paragraph",
-      text: "Absolutely. I could also include everything I just shared with you in my prompt and iterate on the story until I was happy with it.",
-    },
-    {
-      kind: "paragraph",
-      text: "But when I went from writing about a jacket to writing about an airplane ride, quite a few of my instructions were going to stay the same.",
-    },
-    {
-      kind: "paragraph",
-      text: "I wanted short, literal sentences. I wanted the story to account for what a child might hear, see or feel without deciding for them how they’d feel about it. And I wanted any help the story offered to be something a grown-up could actually provide.",
-    },
-    {
-      kind: "paragraph",
-      text: "So I built *Social Story Writer*, a ChatGPT plugin that lets me reuse those instructions each time I write, revise or adapt a story.",
-    },
-    {
-      kind: "heading",
-      text: "What I put in the instructions",
-    },
-    {
-      kind: "paragraph",
-      text: "The technical implementation is fairly simple. The plugin uses a single skill, and I maintain the instructions in a Markdown file.",
-    },
-    {
-      kind: "paragraph",
-      text: "One of the more interesting design decisions was figuring out when I wanted ChatGPT to stop writing and ask me a question.",
-    },
-    {
-      kind: "paragraph",
-      text: "Take a story about a loud school assembly. It would be easy enough to write, *“If it gets too loud, I can go to the quiet room.”*",
-    },
-    {
-      kind: "paragraph",
-      text: "Does the school have a quiet room? Can the child leave the assembly? Who goes with them?",
-    },
-    {
-      kind: "paragraph",
-      text: "As a parent, I’d much rather answer a question about what’s available at school than read a story with my child that promises an option they won’t have when they get there.",
-    },
-    {
-      kind: "paragraph",
-      text: "If I know the child uses a communication device with a button labeled “break,” and a grown-up can walk with them into the hallway, we can use those exact details.",
-    },
-    {
-      kind: "paragraph",
-      text: "*“If the music is too loud, I can press ‘break.’ A grown-up can walk with me into the hallway.”*",
-    },
-    {
-      kind: "paragraph",
-      text: "I can then review the wording, ask for changes and, once I’m happy with the story, use ChatGPT to turn it into an illustrated booklet.",
-    },
-    {
-      kind: "paragraph",
-      text: "Here are the two stories I wrote with my Social Story Writer workspace agent in ChatGPT.",
+      text: "In this book, he can point to the part that bothers him. He doesn’t have to come up with the words for what’s wrong with a sleeve before I can help him fix it.",
     },
     {
       kind: "link",
@@ -132,9 +117,37 @@ const post: Essay = {
       href: jacketStory,
     },
     {
+      kind: "heading",
+      text: "A new kindergarten classroom",
+    },
+    {
+      kind: "paragraph",
+      text: "Most recently, I used the agent to make a book about his move to a new kindergarten class. We could talk about things he might recognize from his Montessori classroom, like the shelves and the materials. There was also quite a bit I couldn’t tell him yet.",
+    },
+    {
+      kind: "paragraph",
+      text: "That’s where one of the more interesting design decisions came in. When should the agent stop writing and ask me a question?",
+    },
+    {
+      kind: "paragraph",
+      text: "It would be easy enough to write, *“If it gets too loud, I can go to the quiet room.”*",
+    },
+    {
+      kind: "paragraph",
+      text: "Does the school have a quiet room? Can he go there during class? Who goes with him?",
+    },
+    {
+      kind: "paragraph",
+      text: "I’d much rather have the agent ask me those questions than read my son a promise I don’t know his teacher can keep. Here’s where we landed in his kindergarten book.",
+    },
+    {
+      kind: "paragraph",
+      text: "*“I can ask for a quieter place or a break. A teacher can help me find out what is available.”*",
+    },
+    {
       kind: "link",
-      text: "My First Plane Ride (PDF, 14 pages)",
-      href: planeRide,
+      text: "My New Kindergarten School (PDF, 9 pages)",
+      href: kindergarten,
     },
     {
       kind: "heading",
@@ -154,7 +167,7 @@ const post: Essay = {
     },
     {
       kind: "paragraph",
-      text: "I started out wanting to explain to my son why he needed a jacket. I ended up spending just as much time thinking about how he could explain something to me.",
+      text: "If you’d asked me last spring what I needed to explain to my son before we flew to LEGOLAND, I’d have said airport security. These days, the page I’d show you first is “Getting our things back.”",
     },
     {
       kind: "link",
