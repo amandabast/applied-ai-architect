@@ -13,9 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as LabRouteImport } from './routes/lab'
-import { Route as WritingRouteImport } from './routes/writing'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
+import { Route as WritingIndexRouteImport } from './routes/writing.index'
+import { Route as WritingSlugRouteImport } from './routes/writing.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,11 +38,6 @@ const LabRoute = LabRouteImport.update({
   path: '/lab',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WritingRoute = WritingRouteImport.update({
-  id: '/writing',
-  path: '/writing',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
@@ -52,24 +48,36 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
   path: '/work/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WritingIndexRoute = WritingIndexRouteImport.update({
+  id: '/writing/',
+  path: '/writing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WritingSlugRoute = WritingSlugRouteImport.update({
+  id: '/writing/$slug',
+  path: '/writing/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/connect': typeof ConnectRoute
   '/lab': typeof LabRoute
-  '/writing': typeof WritingRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/$slug': typeof WritingSlugRoute
   '/work/': typeof WorkIndexRoute
+  '/writing/': typeof WritingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/connect': typeof ConnectRoute
   '/lab': typeof LabRoute
-  '/writing': typeof WritingRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/$slug': typeof WritingSlugRoute
   '/work': typeof WorkIndexRoute
+  '/writing': typeof WritingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,26 +85,42 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/connect': typeof ConnectRoute
   '/lab': typeof LabRoute
-  '/writing': typeof WritingRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/writing/$slug': typeof WritingSlugRoute
   '/work/': typeof WorkIndexRoute
+  '/writing/': typeof WritingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/connect' | '/lab' | '/writing' | '/work/$slug' | '/work/'
+    | '/'
+    | '/about'
+    | '/connect'
+    | '/lab'
+    | '/work/$slug'
+    | '/writing/$slug'
+    | '/work/'
+    | '/writing/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/about' | '/connect' | '/lab' | '/writing' | '/work/$slug' | '/work'
+    | '/'
+    | '/about'
+    | '/connect'
+    | '/lab'
+    | '/work/$slug'
+    | '/writing/$slug'
+    | '/work'
+    | '/writing'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/connect'
     | '/lab'
-    | '/writing'
     | '/work/$slug'
+    | '/writing/$slug'
     | '/work/'
+    | '/writing/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,9 +128,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ConnectRoute: typeof ConnectRoute
   LabRoute: typeof LabRoute
-  WritingRoute: typeof WritingRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  WritingSlugRoute: typeof WritingSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
+  WritingIndexRoute: typeof WritingIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -139,13 +164,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LabRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/writing': {
-      id: '/writing'
-      path: '/writing'
-      fullPath: '/writing'
-      preLoaderRoute: typeof WritingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/work/': {
       id: '/work/'
       path: '/work'
@@ -160,6 +178,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/writing/': {
+      id: '/writing/'
+      path: '/writing'
+      fullPath: '/writing/'
+      preLoaderRoute: typeof WritingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/writing/$slug': {
+      id: '/writing/$slug'
+      path: '/writing/$slug'
+      fullPath: '/writing/$slug'
+      preLoaderRoute: typeof WritingSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -168,9 +200,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ConnectRoute: ConnectRoute,
   LabRoute: LabRoute,
-  WritingRoute: WritingRoute,
   WorkSlugRoute: WorkSlugRoute,
+  WritingSlugRoute: WritingSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
+  WritingIndexRoute: WritingIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

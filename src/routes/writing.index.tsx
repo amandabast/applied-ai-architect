@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Engraving } from "@/components/site/Engraving";
 import { PageHero } from "@/components/site/PageHero";
@@ -6,7 +6,7 @@ import { essays, images } from "@/lib/content";
 
 const description = "Essays by Amanda Bast on where rules end and AI judgment begins.";
 
-export const Route = createFileRoute("/writing")({
+export const Route = createFileRoute("/writing/")({
   head: () => ({
     meta: [
       { title: "Writing — Amanda Bast" },
@@ -29,8 +29,29 @@ function WritingPage() {
           {essays.map((e) => (
             <li key={e.title} className="py-6">
               <p className="eyebrow text-primary">{e.status}</p>
-              <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">{e.title}</h2>
+              <h2 className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+                {e.status === "Published" ? (
+                  <Link
+                    to="/writing/$slug"
+                    params={{ slug: e.slug }}
+                    className="hover:text-primary hover:underline"
+                  >
+                    {e.title}
+                  </Link>
+                ) : (
+                  e.title
+                )}
+              </h2>
               <p className="mt-1 text-muted-foreground">{e.note}</p>
+              {e.status === "Published" && (
+                <Link
+                  to="/writing/$slug"
+                  params={{ slug: e.slug }}
+                  className="link-ink mt-3 inline-block text-sm font-semibold"
+                >
+                  Read essay ↗
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -42,7 +63,6 @@ function WritingPage() {
             priority
             className="mx-auto aspect-square w-56 max-w-full"
           />
-          <p className="font-display text-lg italic">First essays are on the way.</p>
         </div>
       </div>
     </>

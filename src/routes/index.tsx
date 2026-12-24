@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Engraving } from "@/components/site/Engraving";
 import { Checker, Moon, Star } from "@/components/site/Ornaments";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { highlights, images, projects, site } from "@/lib/content";
+import { highlights, images, projects, publishedEssays, site } from "@/lib/content";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -35,7 +35,9 @@ function Index() {
           <Star className="hidden size-5 sm:block" />
         </h1>
         <p className="eyebrow mt-4 text-sm tracking-[0.3em]">{site.role}</p>
-        <p className="mx-auto mt-4 max-w-xl font-display text-xl italic sm:text-2xl">{site.tagline}</p>
+        <p className="mx-auto mt-4 max-w-xl font-display text-xl italic sm:text-2xl">
+          {site.tagline}
+        </p>
       </section>
       <Checker />
 
@@ -88,16 +90,24 @@ function Index() {
             paper="card"
             className="mx-auto mt-2 aspect-square w-48"
           />
-          <Link to="/writing" className="link-ink text-sm font-semibold">
-            Where rules end and AI judgment begins ↗
-          </Link>
+          {publishedEssays[0] && (
+            <Link
+              to="/writing/$slug"
+              params={{ slug: publishedEssays[0].slug }}
+              className="link-ink text-sm font-semibold"
+            >
+              {publishedEssays[0].title} ↗
+            </Link>
+          )}
         </aside>
       </div>
 
       <section className="border-y-[1.5px] border-ink bg-primary text-primary-foreground">
         <div className="mx-auto max-w-6xl px-5 py-12">
           <h2 className="eyebrow text-base">By the numbers</h2>
-          <p className="mt-4 max-w-3xl font-display text-2xl leading-snug sm:text-3xl">{site.intro}</p>
+          <p className="mt-4 max-w-3xl font-display text-2xl leading-snug sm:text-3xl">
+            {site.intro}
+          </p>
           <dl className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.map((h) => (
               <div key={h.figure}>
@@ -106,7 +116,10 @@ function Index() {
               </div>
             ))}
           </dl>
-          <Link to="/about" className="mt-8 inline-block text-sm font-semibold underline underline-offset-4">
+          <Link
+            to="/about"
+            className="mt-8 inline-block text-sm font-semibold underline underline-offset-4"
+          >
             Read the full résumé ↗
           </Link>
         </div>
