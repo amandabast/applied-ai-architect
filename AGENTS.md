@@ -30,5 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- All site copy and data (projects, resume, links) live in `src/lib/content.ts`; pages only render it, so content edits never touch layout.
+- Each blog post lives in its own `src/lib/blog/<slug>.ts` file. Register and order posts in `src/lib/blog/index.ts`. Other site copy and data (projects, resume, links) live in `src/lib/content.ts`; pages only render it, so content edits never touch layout.
 - Illustrations are stored as black-and-white engravings and tinted at render time by `src/components/site/Engraving.tsx`, so the palette can change without regenerating images.
